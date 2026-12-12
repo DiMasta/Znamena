@@ -107,11 +107,22 @@
       font-family: inherit;
       -webkit-tap-highlight-color: transparent;
       cursor: pointer;
-      transition: transform 0.08s ease, background-color 0.08s ease;
+      transition: background-color 0.08s ease, box-shadow 0.08s ease;
     }
 
-    /* Press feedback: buttons shrink and darken while held. */
+    /* Press feedback. A button itself never shrinks: the phone decides where
+       a tap lands when the finger lifts, so a shrinking button would lose
+       taps near its edges. Buttons darken and look pushed in instead, and
+       on answer cards only the contents shrink. */
     button.pressed {
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .option > * {
+      transition: transform 0.08s ease;
+    }
+
+    .option.pressed > * {
       transform: scale(0.92);
     }
 
@@ -896,9 +907,9 @@
     <div id="stats-body" class="stats"></div>
   </section>
 
-  <script src="countries.js?v=28"></script>
-  <script src="facts.js?v=28"></script>
-  <script src="vendor/geo.min.js?v=28"></script>
-  <script src="app.js?v=28"></script>
+  <script src="countries.js?v=29"></script>
+  <script src="facts.js?v=29"></script>
+  <script src="vendor/geo.min.js?v=29"></script>
+  <script src="app.js?v=29"></script>
 </body>
 </html>
